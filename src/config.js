@@ -8,7 +8,7 @@
 
 const path = require('path');
 const jestPreset = require('@lwc/jest-preset');
-const { PROJECT_ROOT, getModulePaths } = require('./utils/project.js');
+const { PROJECT_ROOT, getModulePaths, shareModulePaths } = require('./utils/project.js');
 
 function getCoveragePaths() {
     const modulePaths = getModulePaths();
@@ -26,6 +26,9 @@ function getCoveragePaths() {
         })
         .flat();
 }
+
+// Writes SFDX_LWC_JEST_MODULE_PATHS, which the Jest workers read instead of searching again.
+shareModulePaths();
 
 const jestConfig = {
     // Inherited from @lwc/jest-preset

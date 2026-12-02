@@ -147,3 +147,80 @@ describe('getModulePaths – issue #252 resolution order', () => {
         expect(after[1]).toBe('force-app-wip');
     });
 });
+
+describe('shareModulePaths', () => {
+    const ENV = 'SFDX_LWC_JEST_MODULE_PATHS';
+    let saved;
+
+    beforeEach(() => {
+        saved = { paths: process.env[ENV], worker: process.env.JEST_WORKER_ID };
+        delete process.env[ENV];
+    });
+
+    afterEach(() => {
+        for (const [key, value] of [
+            [ENV, saved.paths],
+            ['JEST_WORKER_ID', saved.worker],
+        ]) {
+            if (value === undefined) {
+                delete process.env[key];
+            } else {
+                process.env[key] = value;
+            }
+        }
+    });
+
+    const share = (value) => {
+        process.env[ENV] = JSON.stringify(value);
+    };
+
+    it('loading the config publishes the lwc folders for the workers', () => {
+        tmpDir = createTempProject([{ path: 'force-app' }]);
+        process.chdir(tmpDir);
+
+        require('../src/config');
+
+        expect(JSON.parse(process.env[ENV])).toEqual({
+            root: fs.realpathSync(tmpDir),
+            paths: ['force-app/main/default/lwc'],
+        });
+    });
+
+    it('a worker reads the shared folders without searching the project', () => {
+        tmpDir = createTempProject([{ path: 'force-app' }]);
+        process.chdir(tmpDir);
+        process.env.JEST_WORKER_ID = '1';
+        share({ root: fs.realpathSync(tmpDir), paths: ['shared/lwc'] });
+
+        expect(require('../src/utils/project').getModulePaths()).toEqual(['shared/lwc']);
+    });
+
+    it('the parent searches and replaces a value already set', () => {
+        tmpDir = createTempProject([{ path: 'force-app' }]);
+        process.chdir(tmpDir);
+        delete process.env.JEST_WORKER_ID;
+        share({ root: fs.realpathSync(tmpDir), paths: ['stale/lwc'] });
+
+        const project = require('../src/utils/project');
+        project.shareModulePaths();
+
+        expect([project.getModulePaths(), JSON.parse(process.env[ENV]).paths]).toEqual([
+            ['force-app/main/default/lwc'],
+            ['force-app/main/default/lwc'],
+        ]);
+    });
+
+    it.each([
+        ['another project', () => share({ root: '/other/project', paths: ['other/lwc'] })],
+        ['a value that is not JSON', () => (process.env[ENV] = 'x')],
+    ])('a worker searches the project when the shared value is from %s', (_, setValue) => {
+        tmpDir = createTempProject([{ path: 'force-app' }]);
+        process.chdir(tmpDir);
+        process.env.JEST_WORKER_ID = '1';
+        setValue();
+
+        expect(require('../src/utils/project').getModulePaths()).toEqual([
+            'force-app/main/default/lwc',
+        ]);
+    });
+});
