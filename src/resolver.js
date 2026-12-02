@@ -47,6 +47,52 @@ function resolveAsFile(name, extensions) {
     return undefined;
 }
 
+let componentFolders;
+let componentIndex;
+const resolvedComponents = new Map();
+
+// Maps each component name to the lwc folders that hold it, in getModulePaths() order.
+function buildComponentIndex() {
+    const index = new Map();
+    for (const folder of componentFolders) {
+        for (const name of fs.readdirSync(folder)) {
+            if (!index.has(name)) {
+                index.set(name, []);
+            }
+            index.get(name).push(folder);
+        }
+    }
+    return index;
+}
+
+function findComponent(name, extensions, folders) {
+    for (const folder of folders) {
+        const file = resolveAsFile(path.join(folder, name, name), extensions);
+        if (file) {
+            return fs.realpathSync(file);
+        }
+    }
+}
+
+function getComponent(name, extensions) {
+    const key = `${name}|${extensions.join('|')}`;
+    const cached = resolvedComponents.get(key);
+    // One stat keeps watch mode right when a cached file is deleted or moved.
+    if (cached && isFile(cached)) {
+        return cached;
+    }
+    componentFolders ??= getModulePaths().map((modulePath) => path.join(PROJECT_ROOT, modulePath));
+    componentIndex ??= buildComponentIndex();
+    // A miss scans every folder, so a component added after the index was built (watch mode) is still found.
+    const file =
+        findComponent(name, extensions, componentIndex.get(name) ?? []) ??
+        findComponent(name, extensions, componentFolders);
+    if (file) {
+        resolvedComponents.set(key, file);
+    }
+    return file;
+}
+
 function getLightningMock(modulePath) {
     const p = path.join(__dirname, 'lightning-stubs', modulePath);
     if (fs.existsSync(p)) {
@@ -62,16 +108,7 @@ function getModule(modulePath, options) {
     }
 
     if (ns === DEFAULT_NAMESPACE) {
-        const paths = getModulePaths();
-        for (let i = 0; i < paths.length; i++) {
-            const file = resolveAsFile(
-                path.join(PROJECT_ROOT, paths[i], name, name),
-                options.extensions,
-            );
-            if (file) {
-                return fs.realpathSync(file);
-            }
-        }
+        return getComponent(name, options.extensions);
     }
 }
 
