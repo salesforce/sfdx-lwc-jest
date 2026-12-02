@@ -16,6 +16,20 @@ const { getInfoFromId } = require('./utils/module.js');
 
 const DEFAULT_NAMESPACE = 'c';
 
+// The imports @lwc/jest-transformer wraps in a try/catch with a fallback. No file exists for them.
+const PLATFORM_MODULE =
+    /^(?:@salesforce\/(?:(?:accessCheck|apex|apexContinuation|client|contentAssetUrl|customPermission|featureFlag|i18n|komaci|label|messageChannel|resourceUrl|schema|site|userPermission)\/|user\/(?:Id|isGuest)$)|@label\/)/;
+
+// Without a stack: the transformer catches the error and nothing reads its stack.
+function moduleNotFound(modulePath) {
+    const stackTraceLimit = Error.stackTraceLimit;
+    Error.stackTraceLimit = 0;
+    const error = new Error(`Cannot find module '${modulePath}'`);
+    Error.stackTraceLimit = stackTraceLimit;
+    error.code = 'MODULE_NOT_FOUND';
+    return error;
+}
+
 function isFile(file) {
     let result;
 
@@ -112,7 +126,17 @@ function getModule(modulePath, options) {
     }
 }
 
+// A custom lookup can hold local stubs for these imports, so only the default lookup fails fast.
+function usesDefaultLookup({ paths, moduleDirectory }) {
+    return (
+        !paths?.length && (moduleDirectory ?? ['node_modules']).every((d) => d === 'node_modules')
+    );
+}
+
 module.exports = function (modulePath, options) {
+    if (PLATFORM_MODULE.test(modulePath) && usesDefaultLookup(options)) {
+        throw moduleNotFound(modulePath);
+    }
     if (modulePath === 'lwc') {
         return require.resolve('@lwc/engine-dom');
     }
