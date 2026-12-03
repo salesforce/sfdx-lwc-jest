@@ -1045,10 +1045,10 @@
   resolved "https://registry.yarnpkg.com/@lwc/shared/-/shared-9.6.1.tgz#caebfcafa839afe56620e3f1758e0b5051dab402"
   integrity sha512-PaxC8kcfm6Bn4UMZoWtce3R82TGvoPpZS0/9E5djCmxJit89MkC7z4VSmEH94MSnVSHSYFBlw9q4jMe+bdjY0g==
 
-"@lwc/signals@^8.22.3":
-  version "8.28.2"
-  resolved "https://registry.yarnpkg.com/@lwc/signals/-/signals-8.28.2.tgz#562ab2ad0950f1067f801fd1cd8514c119762ce8"
-  integrity sha512-tl9SGcn8nz3HV6DwYGQfmuINPS/tOW/C4Qm6b9b6h8/VNBWud29HfsQmGV2vI/ZUR9nETbW7jj2jPhDkpt9ifw==
+"@lwc/signals@^9.3.6":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/signals/-/signals-9.6.1.tgz#6bf7739a54c7533a528c66d6d44fdbcd43cd6e79"
+  integrity sha512-JDN0b8COm/IEJ5V5ajuDhizApzctxNuUuKEcaWrXKtPaYHCpv62gw1nVZ0Y979Fkuf0LM+aHVKwg1Gm5PSZ5Kg==
 
 "@lwc/ssr-compiler@9.6.1":
   version "9.6.1"
@@ -1065,19 +1065,19 @@
     immer "^11.1.18"
     meriyah "^7.3.2"
 
-"@lwc/state-test-utils@0.33.0":
-  version "0.33.0"
-  resolved "https://registry.yarnpkg.com/@lwc/state-test-utils/-/state-test-utils-0.33.0.tgz#aa12bd3fc5691312cdf743bcc2a40d508f69aaac"
-  integrity sha512-Zoo62XqN10WF3OTCoGPqgWSLirPfrMvqF2rSwbm2BjFMD/YSytgxncBARloHAIJzioAYigpXugpc6Zi64AXk2A==
+"@lwc/state-test-utils@0.36.0":
+  version "0.36.0"
+  resolved "https://registry.yarnpkg.com/@lwc/state-test-utils/-/state-test-utils-0.36.0.tgz#8b3c7130372bb146695caa7b7d3cbb66b3e69356"
+  integrity sha512-fwFshf+4DYKKc5jVwHr4ITgY5JgrwpPQ/AZTLTDg2cECAp0Xd7Abv1nJCmFpLolavMo6E3rYmybtSBk2+eW/Qw==
   dependencies:
-    "@lwc/state" "0.33.0"
+    "@lwc/state" "0.36.0"
 
-"@lwc/state@0.33.0":
-  version "0.33.0"
-  resolved "https://registry.yarnpkg.com/@lwc/state/-/state-0.33.0.tgz#499804b74e1cf893ea80c636a1cafdba93398c06"
-  integrity sha512-y5NYm+zl4O9DUG0yvwyVZvX/3Avx9KkaGE0hHf/7DyPnpAFmF5sGenDX0U9Pd4XpLX8Y+3nBEWwscp8Nau9Hnw==
+"@lwc/state@0.36.0":
+  version "0.36.0"
+  resolved "https://registry.yarnpkg.com/@lwc/state/-/state-0.36.0.tgz#3002a4e781df39e33bf7649089b61fe934763932"
+  integrity sha512-IofDAXnNyfiC8X22AZ7MT1qsQUwhU8A2409HmOyt2XoFLaiCFtgdLTqS89DcbFyYcHEZNtzOB85cdgGUygYeew==
   dependencies:
-    "@lwc/signals" "^8.22.3"
+    "@lwc/signals" "^9.3.6"
 
 "@lwc/style-compiler@9.6.1":
   version "9.6.1"
