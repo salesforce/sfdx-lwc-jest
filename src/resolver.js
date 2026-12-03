@@ -77,7 +77,8 @@ function getModule(modulePath, options) {
 
 module.exports = function (modulePath, options) {
     if (modulePath === 'lwc') {
-        return require.resolve('@lwc/engine-dom');
+        // Since LWC 9, @lwc/engine-dom's main entry is ESM; Jest needs the CommonJS build.
+        return require.resolve('@lwc/engine-dom/dist/index.cjs');
     }
     return getModule(modulePath, options) || lwcResolver.apply(null, arguments);
 };
