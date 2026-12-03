@@ -938,20 +938,20 @@
     "@babel/generator" "7.22.10"
     match-json "1.3.7"
 
-"@lwc/babel-plugin-component@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/babel-plugin-component/-/babel-plugin-component-9.6.0.tgz#b5727b461370057aa8203630c6d2de10cb1a6506"
-  integrity sha512-IdsgrwJJkPVM5bkMAY+fqWPBMK07/ro2tblDOej2BgQQ0AuB48s1lTgMfIzshZ/SaR+GqX5QvqNR6FPC3sylpw==
+"@lwc/babel-plugin-component@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/babel-plugin-component/-/babel-plugin-component-9.6.1.tgz#9d124dc3a5ee92e53061f8685fb81d0a8b5ed33b"
+  integrity sha512-fxn0/ORbh4XNnfGoZwKLFImaLM+ZzV+rsd6SRAViMReAyxOhtpUFV+S9t0x9VZNhtqmpRjcRiEOsPXKh0XMuLA==
   dependencies:
     "@babel/helper-module-imports" "7.29.7"
-    "@lwc/errors" "9.6.0"
-    "@lwc/shared" "9.6.0"
+    "@lwc/errors" "9.6.1"
+    "@lwc/shared" "9.6.1"
     line-column "~1.0.2"
 
-"@lwc/compiler@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/compiler/-/compiler-9.6.0.tgz#37ab3a0c5f1e70a7358a33cc14fa109788ff1dac"
-  integrity sha512-zbvRV1hHbB9iRfctZ2Pffw4+fU8Yp96DR1OY/5HFzLD8ob+5MeUgnVa/bdquC3quuurvSpT3RB9TyWSxXU4uJQ==
+"@lwc/compiler@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/compiler/-/compiler-9.6.1.tgz#8ff1040465bc363c69127a278c7ecef358a0cc58"
+  integrity sha512-YYnnbv5u27D2Q6Gxsz9BK/71t0G7hQrERi55dNt7/NwErfxMW93MtKmy9ZK5w39+WG8ca56qItYTXVjjcx6FQw==
   dependencies:
     "@babel/core" "7.29.7"
     "@babel/plugin-transform-async-generator-functions" "7.29.7"
@@ -959,27 +959,27 @@
     "@babel/plugin-transform-class-properties" "7.29.7"
     "@babel/plugin-transform-object-rest-spread" "7.29.7"
     "@locker/babel-plugin-transform-unforgeables" "0.22.0"
-    "@lwc/babel-plugin-component" "9.6.0"
-    "@lwc/errors" "9.6.0"
-    "@lwc/shared" "9.6.0"
-    "@lwc/ssr-compiler" "9.6.0"
-    "@lwc/style-compiler" "9.6.0"
-    "@lwc/template-compiler" "9.6.0"
+    "@lwc/babel-plugin-component" "9.6.1"
+    "@lwc/errors" "9.6.1"
+    "@lwc/shared" "9.6.1"
+    "@lwc/ssr-compiler" "9.6.1"
+    "@lwc/style-compiler" "9.6.1"
+    "@lwc/template-compiler" "9.6.1"
 
-"@lwc/engine-dom@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/engine-dom/-/engine-dom-9.6.0.tgz#822de31ce00b1f2459a7986e02e8414a81f6028d"
-  integrity sha512-B52P50Wa/21zlqwo1gyClkUOp7vpeDmEDXA0NfYhGE4KRhKaiQu9o+tAgfI9D56la213aCPV+Sl4uh/kJoQXCA==
+"@lwc/engine-dom@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/engine-dom/-/engine-dom-9.6.1.tgz#0043c9f6dd605d89da3fad5117d417116a20278f"
+  integrity sha512-3MPlal3cybZ8bC4InN2GMqgCvKMruutWKd0u8PziF++S3X1Y2NnrOk8un0X7x7xZAPSNFlSftBtW9k5/vXvGdA==
 
-"@lwc/engine-server@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/engine-server/-/engine-server-9.6.0.tgz#fb075bbbf921104c0984fc674fa17dffa3aeb5d2"
-  integrity sha512-iRENC4oBf2ZDpqQjs0mA6wWQ+C4C3ehNzzW+PYnUz/BlePpPV+AUplZmFFAgb4La9Sm96nmay2kZDcPp8MixvA==
+"@lwc/engine-server@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/engine-server/-/engine-server-9.6.1.tgz#201115bd343451c5aaacf6d3b3a60249ccdf79d1"
+  integrity sha512-GDI6K8GAbIkFsqtnPUB9kt3ybVuvgEev+/6zfdFGhIlEtw7fkHyTS9UA2u1SJWtDWhgeT8z9gKnFsfpSzBSArQ==
 
-"@lwc/errors@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/errors/-/errors-9.6.0.tgz#f031e37ebc136aac53d915c02d47056e0559af03"
-  integrity sha512-OpkgKqR4wU+pjbtl2e4XkgZNa3sOjp3PMJ/nuRjPisYMWtBPmhO14wn9rNeBsjyRiBRk4xellXXcsF4pDn9cHg==
+"@lwc/errors@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/errors/-/errors-9.6.1.tgz#bb8da8dbdd2209b3b0a3511af0d1c1ee6acc1380"
+  integrity sha512-vONUyRfnLDDf0yszJ/L4wV2htn2Ov/AGTTMgd8rYnAxEKC0pcYVOgCYKlnjh6nOHqkgezucblPOqVLDV/e91JA==
 
 "@lwc/jest-jsdom-test-env@19.6.1":
   version "19.6.1"
@@ -1033,32 +1033,32 @@
     magic-string "^0.30.9"
     semver "^7.6.0"
 
-"@lwc/module-resolver@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/module-resolver/-/module-resolver-9.6.0.tgz#68048854e18b5a223f2aa5b2301427f1a288b132"
-  integrity sha512-6DfqC94eNW7WL5OSriL6Ad6+6hAf3N3gol0PoHIrSzzNS22uGatS2xRMv2LrYtDj9gv/gPPqZnKQpUIpXPnE9Q==
+"@lwc/module-resolver@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/module-resolver/-/module-resolver-9.6.1.tgz#1c7001c92176790cfe77e6bef3e5286cd111dc16"
+  integrity sha512-0gvhs9vBN/Zla4MWwYfTparX8niW4hOjUi5/EXFoKLaMAwdbsydAztyRJsrHJeXn9V1VRil34XQx8PlYuBGdiw==
   dependencies:
     resolve "~1.22.12"
 
-"@lwc/shared@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/shared/-/shared-9.6.0.tgz#9d781aeb7c8d32ba858ece767834ea961474b2f6"
-  integrity sha512-HkpzkObIew7ewXk6m05BjM8QbarRek+vN1AziR9T9YM24JvlzF7Leoo+OzuQVP8CFWvvPUtC1uDMDv+ABJGU3Q==
+"@lwc/shared@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/shared/-/shared-9.6.1.tgz#caebfcafa839afe56620e3f1758e0b5051dab402"
+  integrity sha512-PaxC8kcfm6Bn4UMZoWtce3R82TGvoPpZS0/9E5djCmxJit89MkC7z4VSmEH94MSnVSHSYFBlw9q4jMe+bdjY0g==
 
 "@lwc/signals@^8.22.3":
   version "8.28.2"
   resolved "https://registry.yarnpkg.com/@lwc/signals/-/signals-8.28.2.tgz#562ab2ad0950f1067f801fd1cd8514c119762ce8"
   integrity sha512-tl9SGcn8nz3HV6DwYGQfmuINPS/tOW/C4Qm6b9b6h8/VNBWud29HfsQmGV2vI/ZUR9nETbW7jj2jPhDkpt9ifw==
 
-"@lwc/ssr-compiler@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/ssr-compiler/-/ssr-compiler-9.6.0.tgz#3a159b3802c1bae1e2d4809d8a30d816c31803d6"
-  integrity sha512-HH0ZbE/36Dmgtle+VZZNwh2BJ98i5Cv9fFFZIonzknvVL+BwGe3/ToT7eClgVXCaCTms+JQH0Sa0AH11zl4wbA==
+"@lwc/ssr-compiler@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/ssr-compiler/-/ssr-compiler-9.6.1.tgz#93c8a64aea1d62d6f50d5d2dfb0fac67545b4f40"
+  integrity sha512-XReT97E9OUmN/6XzwVeprohm2lxfifwSxrqBFUeFlBnQNot3FHi7R0XVE4U48A5XsA4G576g/tmltf5Jx+nmZg==
   dependencies:
     "@babel/types" "7.29.7"
-    "@lwc/errors" "9.6.0"
-    "@lwc/shared" "9.6.0"
-    "@lwc/template-compiler" "9.6.0"
+    "@lwc/errors" "9.6.1"
+    "@lwc/shared" "9.6.1"
+    "@lwc/template-compiler" "9.6.1"
     acorn "8.18.0"
     astring "^1.9.0"
     estree-toolkit "^1.7.14"
@@ -1079,36 +1079,36 @@
   dependencies:
     "@lwc/signals" "^8.22.3"
 
-"@lwc/style-compiler@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/style-compiler/-/style-compiler-9.6.0.tgz#01976b1c53477c73b9b68d02551c54dadcd4b7bd"
-  integrity sha512-IQ5/N9mKATARWNjH/0OxeWPM9cVsdg4+eRAP36HRaFIJlU9cT6hcmBlDHEUwx58B++k0xFfnOp1an+ghIVVZbQ==
+"@lwc/style-compiler@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/style-compiler/-/style-compiler-9.6.1.tgz#8b71bf60a326029ce0adc89e8a5b419e6cb02035"
+  integrity sha512-prIVoIklfvBQihuRYswoaTtbcUXZcTnywDH5qJ9Fdk4+fW1HbL8SmsgkBl1v+PQO68UkKR/WpLdxfTT2BMhIyg==
   dependencies:
-    "@lwc/shared" "9.6.0"
+    "@lwc/shared" "9.6.1"
     postcss "~8.5.26"
     postcss-selector-parser "~7.1.6"
     postcss-value-parser "~4.2.0"
 
-"@lwc/synthetic-shadow@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/synthetic-shadow/-/synthetic-shadow-9.6.0.tgz#c4e11ac5c42f1865eb07cd93b540f67ca0fc1fe0"
-  integrity sha512-77d42GG4psLV2NjXQdqQWtDk2O352nQf1Y1VVpWRT2vnUzsr2bad43POewjEvA+Lxe9Xw+brkWq5p3UPDXeGww==
+"@lwc/synthetic-shadow@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/synthetic-shadow/-/synthetic-shadow-9.6.1.tgz#e81e32bf2e632edcb91182cce8d047c83a1c7f17"
+  integrity sha512-0BY92ERWyVIKM52thDiv2BcmpGCSFAnM5ePXw7DiYsZIZ7OV3aIcpd1g1gUEg+nNqblNvMz83zi96p5onY78xQ==
 
-"@lwc/template-compiler@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/template-compiler/-/template-compiler-9.6.0.tgz#bbd9526247abf56cf8a287870ce212037fb7c947"
-  integrity sha512-B1jY1GSUsyJFx0nolVZnmLgG9//k3T/QzkJUE1c/PU4U9nbYutBXO7CLtNzNVb/b4dWH71M7QiKzUUEjy+v0xw==
+"@lwc/template-compiler@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/template-compiler/-/template-compiler-9.6.1.tgz#83b4f7c761c2a5661f92832cabef3e9dfb654fae"
+  integrity sha512-MZoQaZiYgNrA6JqnEkXD3vHFROxS1Jf44hcabEJg3fyZmouMzWQnTdzRJJ9MSejNr9yPMS4Oy6F5lIstG0GWKQ==
   dependencies:
-    "@lwc/errors" "9.6.0"
-    "@lwc/shared" "9.6.0"
+    "@lwc/errors" "9.6.1"
+    "@lwc/shared" "9.6.1"
     acorn "~8.18.0"
     astring "~1.9.0"
     he "~1.2.0"
 
-"@lwc/wire-service@9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@lwc/wire-service/-/wire-service-9.6.0.tgz#89a33fb93dddab61923857d8facedf82dec65cac"
-  integrity sha512-cUroh2sGMpVpPKtSOaKELzacnhsN2BTX+4iv4WAKlJvUza3d/7oFee+5o1mDxsWnS3DbNUfsHOabEj8NYzI2ng==
+"@lwc/wire-service@9.6.1":
+  version "9.6.1"
+  resolved "https://registry.yarnpkg.com/@lwc/wire-service/-/wire-service-9.6.1.tgz#0cd77bbb055c68d13399323bc61614126b92d499"
+  integrity sha512-9PtJr80moEbv3kob9eR0xzVNBr+6pCFFjMok4uSh4l56aUZ/EEvp7jtAe5UNTFlX+406oBy/SPg+sqVfWyzX/w==
 
 "@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1":
   version "5.1.1-v1"
@@ -1493,9 +1493,9 @@ balanced-match@^1.0.0:
   integrity sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==
 
 baseline-browser-mapping@^2.11.37:
-  version "2.11.41"
-  resolved "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.41.tgz#a6c7113e6b56fed236cb5bf341fc3469e3529e74"
-  integrity sha512-yjL/sZCpbpL0ocwmrUe1YFUelyMcifcByF4UYCBDyubFXQRs3lUjo9VoPKdjoFFhmzLAAGNJb1GBBCQJ6B4eyg==
+  version "2.11.42"
+  resolved "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.42.tgz#ddd58ec14b92216df248938d64c944594841ae47"
+  integrity sha512-zZavzWoNo65+3gcv5AQetEgQ86Rbsge3QPe3wjQFjl1D4/mYzqreOR6DkE0SMMBqYr95w0mLi+69+V0SSeOStQ==
 
 brace-expansion@^1.1.7:
   version "1.1.15"
@@ -1806,9 +1806,9 @@ dunder-proto@^1.0.1:
     gopd "^1.2.0"
 
 electron-to-chromium@^1.5.486:
-  version "1.5.497"
-  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.497.tgz#e8501f0c66100c66cfb4710b41c075497f042510"
-  integrity sha512-6AOdatCqk0KqRbYrO2+ZfyE6I4ukT07lGc0uXBPapvIg4vZ00hg+8kdO19nL7PVfS2pQBTb9yzdt1efkz02vvw==
+  version "1.5.499"
+  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.499.tgz#02c0d3d0849483f9676a88320c5aefb2a78e56d6"
+  integrity sha512-KL/e9LV9Mob963lR3AGbdrOT5YhPpCLu/0cnZe0MQrFxo7mwOyLxNab48rqRNxSF9U4UAZnz/uzlhwP8dGGv7g==
 
 emittery@^0.13.1:
   version "0.13.1"
