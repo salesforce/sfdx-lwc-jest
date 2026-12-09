@@ -64,10 +64,10 @@ function getModule(modulePath, options) {
     if (ns === DEFAULT_NAMESPACE) {
         const paths = getModulePaths();
         for (let i = 0; i < paths.length; i++) {
-            const file = resolveAsFile(
-                path.join(PROJECT_ROOT, paths[i], name, name),
-                options.extensions,
-            );
+            const file = resolveAsFile(path.join(PROJECT_ROOT, paths[i], name, name), [
+                ...options.extensions,
+                '.css',
+            ]);
             if (file) {
                 return fs.realpathSync(file);
             }
