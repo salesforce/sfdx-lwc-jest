@@ -7,6 +7,8 @@
 import { LightningElement, api } from 'lwc';
 
 export default class Modal extends LightningElement {
+    static open = jest.fn();
+
     @api description;
     @api disableClose;
     @api label;

@@ -7,6 +7,8 @@
 import { LightningElement, api } from 'lwc';
 
 export default class Toast extends LightningElement {
+    static show() {}
+
     @api label;
     @api labelLinks;
     @api message;
