@@ -6,41 +6,63 @@
  */
 'use strict';
 
+/**
+ * Components call `Toast.show(config, this)` and `LightningModal.open(options)` as statics,
+ * so the stubs must expose them on the class itself, as jest mocks a test can assert on.
+ *
+ * This runs a consumer test in a temp SFDX project with the jest config sfdx-lwc-jest ships,
+ * so `lightning/toast` and `lightning/modal` load through the real resolver and transformer.
+ * It runs the sfdx-lwc-jest binary from the project root, as a consumer does.
+ */
+
+const child_process = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
-const babel = require('@babel/core');
 
-// Components call these as statics (`Toast.show(config, this)`, `LightningModal.open(options)`),
-// so the stubs must expose them on the class itself, where `jest.spyOn` can reach them.
-function loadStub(name) {
-    const file = path.join(__dirname, '../src/lightning-stubs', name, name + '.js');
-    const src = fs
-        .readFileSync(file, 'utf8')
-        .replace(/^import .* from 'lwc';$/m, 'const { LightningElement, api } = lwc;')
-        .replace('export default class', 'module.exports = class');
-    const { code } = babel.transformSync(src, {
-        filename: file,
-        babelrc: false,
-        configFile: false,
-        plugins: [[require.resolve('@babel/plugin-proposal-decorators'), { legacy: true }]],
-    });
-    const mod = { exports: {} };
-    new Function('module', 'lwc', 'jest', code)(
-        mod,
-        { LightningElement: class {}, api: () => {} },
-        jest,
+const CONSUMER_TEST = `
+import Toast from 'lightning/toast';
+import LightningModal from 'lightning/modal';
+
+test('Toast.show is a static jest mock', () => {
+    expect(jest.isMockFunction(Toast.show)).toBe(true);
+    Toast.show({ label: 'Saved' });
+    expect(Toast.show).toHaveBeenCalledWith({ label: 'Saved' });
+});
+
+test('LightningModal.open is a static jest mock', () => {
+    expect(jest.isMockFunction(LightningModal.open)).toBe(true);
+    LightningModal.open({ size: 'small' });
+    expect(LightningModal.open).toHaveBeenCalledWith({ size: 'small' });
+});
+`;
+
+let tmpDir;
+
+beforeEach(() => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sfdx-lwc-jest-test-'));
+    fs.writeFileSync(
+        path.join(tmpDir, 'sfdx-project.json'),
+        JSON.stringify({ packageDirectories: [{ path: 'force-app', default: true }] }),
     );
-    return mod.exports;
-}
-
-test('lightning/toast stub exposes a static show()', () => {
-    const Toast = loadStub('toast');
-    expect(typeof Toast.show).toBe('function');
-    expect(() => jest.spyOn(Toast, 'show')).not.toThrow();
+    const testDir = path.join(tmpDir, 'force-app', 'main', 'default', 'lwc', 'probe', '__tests__');
+    fs.mkdirSync(testDir, { recursive: true });
+    fs.writeFileSync(path.join(testDir, 'probe.test.js'), CONSUMER_TEST);
 });
 
-test('lightning/modal stub exposes a static open()', () => {
-    const Modal = loadStub('modal');
-    expect(typeof Modal.open).toBe('function');
-    expect(() => jest.spyOn(Modal, 'open')).not.toThrow();
+afterEach(() => {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test('lightning/toast and lightning/modal stubs expose static jest mocks', () => {
+    const bin = path.join(__dirname, '../bin/sfdx-lwc-jest');
+    const { status, stderr } = child_process.spawnSync(process.execPath, [bin], {
+        cwd: tmpDir,
+        encoding: 'utf8',
+        env: { ...process.env, CI: 'true', FORCE_COLOR: '0' },
+        timeout: 60000,
+    });
+
+    expect(stderr).toMatch(/Tests:\s+2 passed, 2 total/);
+    expect(status).toBe(0);
+}, 70000);
