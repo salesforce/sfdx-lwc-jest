@@ -12,5 +12,5 @@ export default class Modal extends LightningElement {
     @api label;
     @api size;
 
-    @api open() {}
+    static open = jest.fn();
 }
