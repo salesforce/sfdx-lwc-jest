@@ -14,5 +14,5 @@ export default class Toast extends LightningElement {
     @api mode;
     @api variant;
     @api focus() {}
-    @api show() {}
+    static show() {}
 }
